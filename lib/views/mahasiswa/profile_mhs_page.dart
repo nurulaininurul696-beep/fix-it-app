@@ -10,7 +10,6 @@ class ProfileMhsPage extends StatefulWidget {
 }
 
 class _ProfileMhsPageState extends State<ProfileMhsPage> {
-  // Map penampung data awal profil mahasiswa sebelum dimuat dari Firebase
   Map<String, dynamic> _mhsData = {
     'nama': 'Loading...',
     'nim': 'Loading...',
@@ -26,7 +25,6 @@ class _ProfileMhsPageState extends State<ProfileMhsPage> {
     _fetchMhsProfile();
   }
 
-  // Fungsi mengambil seluruh detail data mahasiswa dari node users/$uid
   void _fetchMhsProfile() async {
     try {
       User? user = FirebaseAuth.instance.currentUser;
@@ -40,7 +38,6 @@ class _ProfileMhsPageState extends State<ProfileMhsPage> {
             _mhsData = {
               'nama': (data['nama'] ?? data['Nama'] ?? '-').toString(),
               'nim': (data['nim'] ?? data['NIM'] ?? data['NIm'] ?? '-').toString(),
-              // PERBAIKAN: Menambahkan data['program studi'] agar sesuai dengan key di Firebase kamu
               'prodi': (data['program studi'] ?? data['prodi'] ?? data['program_studi'] ?? data['programStudi'] ?? data['Prodi'] ?? '-').toString(),
               'fakultas': (data['fakultas'] ?? data['Fakultas'] ?? '-').toString(),
               'angkatan': (data['angkatan'] ?? data['Angkatan'] ?? '-').toString(),
@@ -69,7 +66,6 @@ class _ProfileMhsPageState extends State<ProfileMhsPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // 1. HEADER (Tombol Back)
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 16.0),
                 child: InkWell(
@@ -90,7 +86,6 @@ class _ProfileMhsPageState extends State<ProfileMhsPage> {
 
               const SizedBox(height: 20),
 
-              // 2. FOTO PROFIL & NAMA UTAMA (Dinamis)
               Center(
                 child: Column(
                   children: [
@@ -132,7 +127,6 @@ class _ProfileMhsPageState extends State<ProfileMhsPage> {
 
               const SizedBox(height: 48),
 
-              // 3. DETAIL DATA DIRI
               _buildProfileRow('Nama', _mhsData['nama']!),
               _buildProfileRow('NIM', _mhsData['nim']!),
               _buildProfileRow('Program Studi', _mhsData['prodi']!),
@@ -142,7 +136,6 @@ class _ProfileMhsPageState extends State<ProfileMhsPage> {
 
               const SizedBox(height: 64),
 
-              // 4. TOMBOL LOGOUT
               Center(
                 child: SizedBox(
                   width: 160,

@@ -12,7 +12,6 @@ class _SuccessPerbaikanSelesaiPageState extends State<SuccessPerbaikanSelesaiPag
   @override
   void initState() {
     super.initState();
-    // Berpindah otomatis kembali langsung ke Dashboard Utama setelah 3 detik
     Timer(const Duration(seconds: 3), () {
       if (mounted) {
         Navigator.popUntil(context, ModalRoute.withName('/dashboard_teknisi'));
@@ -31,7 +30,6 @@ class _SuccessPerbaikanSelesaiPageState extends State<SuccessPerbaikanSelesaiPag
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                // 1. Ikon Centang Hijau
                 Icon(
                   Icons.check_circle_outline_rounded,
                   size: 120,
@@ -39,7 +37,6 @@ class _SuccessPerbaikanSelesaiPageState extends State<SuccessPerbaikanSelesaiPag
                 ),
                 SizedBox(height: 16),
 
-                // 2. Teks "Success" Hijau
                 Text(
                   'Success',
                   style: TextStyle(
@@ -51,7 +48,6 @@ class _SuccessPerbaikanSelesaiPageState extends State<SuccessPerbaikanSelesaiPag
                 ),
                 SizedBox(height: 20),
 
-                // 3. Deskripsi Sub-teks Khusus Laporan Diperbarui
                 Text(
                   'Data berhasil diperbarui ke server umum.',
                   textAlign: TextAlign.center,

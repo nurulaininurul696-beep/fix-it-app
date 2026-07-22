@@ -10,9 +10,8 @@ class SuksesLaporanPage extends StatefulWidget {
 
 class _SuksesLaporanPageState extends State<SuksesLaporanPage> {
   @override
-  void initState() { // PERBAIKAN: Karakter aneh sudah dihapus bersih di sini
+  void initState() {
     super.initState();
-    // Efek Splash Screen: Otomatis kembali ke Dashboard setelah 3 detik
     Timer(const Duration(seconds: 3), () {
       if (mounted) {
         Navigator.pushReplacementNamed(context, '/dashboard_mhs');
@@ -31,27 +30,24 @@ class _SuksesLaporanPageState extends State<SuksesLaporanPage> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                // 1. Ikon Centang Hijau sesuai Mockup Figma Anda
                 Icon(
                   Icons.check_circle_outline_rounded,
                   size: 120,
-                  color: Color(0xFF2ECC71), // Warna hijau cerah sukses
+                  color: Color(0xFF2ECC71),
                 ),
                 SizedBox(height: 16),
 
-                // 2. Teks "Success" Hijau
                 Text(
                   'Success',
                   style: TextStyle(
                     fontSize: 36,
-                    fontWeight: FontWeight.w900, // PERBAIKAN: Menggunakan w900 (pengganti .black)
+                    fontWeight: FontWeight.w900,
                     color: Color(0xFF2ECC71),
                     letterSpacing: 0.5,
                   ),
                 ),
                 SizedBox(height: 20),
 
-                // 3. Deskripsi Sub-teks Laporan
                 Text(
                   'Laporan Kerusakan Berhasil Diajukan',
                   textAlign: TextAlign.center,

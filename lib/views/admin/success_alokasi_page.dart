@@ -12,7 +12,6 @@ class _SuccessAlokasiPageState extends State<SuccessAlokasiPage> {
   @override
   void initState() {
     super.initState();
-    // Efek Splash Screen: Otomatis kembali ke Dashboard Admin setelah 3 detik
     Timer(const Duration(seconds: 3), () {
       if (mounted) {
         Navigator.pushReplacementNamed(context, '/dashboard_admin');
@@ -31,15 +30,13 @@ class _SuccessAlokasiPageState extends State<SuccessAlokasiPage> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                // 1. Ikon Centang Hijau (Konsisten dengan halaman sukses mahasiswa)
                 Icon(
                   Icons.check_circle_outline_rounded,
                   size: 120,
-                  color: Color(0xFF2ECC71), // Warna hijau cerah sukses
+                  color: Color(0xFF2ECC71),
                 ),
                 SizedBox(height: 16),
 
-                // 2. Teks "Success" Hijau
                 Text(
                   'Success',
                   style: TextStyle(
@@ -51,7 +48,6 @@ class _SuccessAlokasiPageState extends State<SuccessAlokasiPage> {
                 ),
                 SizedBox(height: 20),
 
-                // 3. Deskripsi Sub-teks Khusus Alur Alokasi Admin
                 Text(
                   'Notifikasi Instruksi Kerja Berhasil Dikirim',
                   textAlign: TextAlign.center,

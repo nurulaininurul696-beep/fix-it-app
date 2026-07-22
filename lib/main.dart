@@ -30,7 +30,6 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   try {
-    // Inisialisasi Firebase dengan opsi manual yang sama baik untuk Web maupun Mobile (Android/iOS)
     await Firebase.initializeApp(
       options: const FirebaseOptions(
         apiKey: "AIzaSyCFHzgsvY3EKmb3KydQ2Sxi0kfMpSW_zMc",

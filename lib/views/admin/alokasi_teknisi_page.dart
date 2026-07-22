@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:firebase_database/firebase_database.dart';
 
 class AlokasiTeknisiPage extends StatefulWidget {
-  final Map<dynamic, dynamic>? laporan; // Menerima data laporan yang sedang dialokasikan
+  final Map<dynamic, dynamic>? laporan;
 
   const AlokasiTeknisiPage({super.key, this.laporan});
 
@@ -24,19 +24,16 @@ class _AlokasiTeknisiPageState extends State<AlokasiTeknisiPage> {
     _fetchTeknisiAndTaskCount();
   }
 
-  /// Membaca akun teknisi dan menghitung laporan aktif yang ditangani
   Future<void> _fetchTeknisiAndTaskCount() async {
     try {
       final DatabaseReference db = FirebaseDatabase.instance.ref();
 
-      // 1. Ambil daftar user ber-role teknisi/petugas
       DataSnapshot snapshotUsers = await db.child('users').get();
-      // 2. Ambil daftar seluruh laporan
       DataSnapshot snapshotLaporan = await db.child('laporan').get();
 
       Map<String, int> taskCountMap = {};
 
-      // Hitung jumlah laporan aktif (status Di-plot atau Proses) per teknisi
+
       if (snapshotLaporan.exists && snapshotLaporan.value != null) {
         Map<dynamic, dynamic> laporanMap = snapshotLaporan.value as Map<dynamic, dynamic>;
         laporanMap.forEach((key, value) {
@@ -63,7 +60,7 @@ class _AlokasiTeknisiPageState extends State<AlokasiTeknisiPage> {
               'nama': userData['nama'] ?? 'Teknisi',
               'spesialisasi': userData['spesialisasi'] ?? userData['keahlian'] ?? 'Teknisi Umum',
               'activeTasks': activeTasks,
-              'isFull': activeTasks >= 2, // Batas maksimal 2 laporan
+              'isFull': activeTasks >= 2,
             });
           }
         });
@@ -73,7 +70,6 @@ class _AlokasiTeknisiPageState extends State<AlokasiTeknisiPage> {
         _daftarTeknisi = tempTeknisiList;
         _isLoading = false;
 
-        // Otomatis pilih teknisi pertama yang belum penuh
         for (var teknisi in _daftarTeknisi) {
           if (!teknisi['isFull']) {
             _selectedTeknisiUid = teknisi['uid'];
@@ -88,7 +84,6 @@ class _AlokasiTeknisiPageState extends State<AlokasiTeknisiPage> {
     }
   }
 
-  /// Mengirim tugas & mengubah status laporan di Firebase menjadi 'Di-plot'
   Future<void> _handleDispatch() async {
     if (_selectedTeknisiUid == null) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -233,7 +228,6 @@ class _AlokasiTeknisiPageState extends State<AlokasiTeknisiPage> {
               ),
             ),
 
-            // Tombol Kirim Tugas
             Padding(
               padding: const EdgeInsets.only(left: 24.0, right: 24.0, bottom: 24.0),
               child: SizedBox(

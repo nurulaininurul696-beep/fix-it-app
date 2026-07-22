@@ -54,10 +54,8 @@ class _ReviewKeluhanPageState extends State<ReviewKeluhanPage> {
     final Map<dynamic, dynamic> laporan =
     (args is Map<dynamic, dynamic>) ? args : {};
 
-    // 1. Ambil Nama Pelapor (Aman dari Null)
     String namaPelapor = (laporan['namaPelapor'] ?? laporan['pelapor'] ?? 'Mahasiswa').toString();
 
-    // 2. Ambil Langsung dari key 'kondisiKerusakan' Firebase (Aman dari Null & Type Mismatch)
     String keluhanText = (laporan['kondisiKerusakan'] ??
         laporan['deskripsiKerusakan'] ??
         laporan['ciriKerusakan'] ??
@@ -67,7 +65,6 @@ class _ReviewKeluhanPageState extends State<ReviewKeluhanPage> {
         laporan['keluhan'] ??
         'Tidak ada deskripsi keluhan.').toString();
 
-    // 3. Ambil Foto Kerusakan (Aman dari Null)
     String? fotoData = (laporan['fotoKerusakan'] ??
         laporan['fotoUrl'] ??
         laporan['imageUrl'] ??
@@ -102,7 +99,6 @@ class _ReviewKeluhanPageState extends State<ReviewKeluhanPage> {
               ),
               const SizedBox(height: 24),
 
-              // Area Foto Lampiran Kerusakan
               Expanded(
                 child: SingleChildScrollView(
                   child: Column(
@@ -125,7 +121,6 @@ class _ReviewKeluhanPageState extends State<ReviewKeluhanPage> {
                       ),
                       const SizedBox(height: 20),
 
-                      // Card Informasi Pelapor & Detail Keluhan
                       Container(
                         width: double.infinity,
                         padding: const EdgeInsets.all(16),
@@ -171,7 +166,6 @@ class _ReviewKeluhanPageState extends State<ReviewKeluhanPage> {
 
               const SizedBox(height: 16),
 
-              // Tombol Proses Perbaikan
               SizedBox(
                 width: double.infinity,
                 height: 48,
@@ -210,22 +204,19 @@ class _ReviewKeluhanPageState extends State<ReviewKeluhanPage> {
     );
   }
 
-  /// Helper untuk merender gambar baik dari URL maupun String Base64
   Widget _buildImageWidget(String? fotoData) {
     if (fotoData == null || fotoData.trim().isEmpty) {
       return _buildPlaceholderFoto();
     }
 
-    // Jika foto disimpan dalam bentuk URL (http/https)
     if (fotoData.startsWith('http://') || fotoData.startsWith('https://')) {
       return Image.network(
         fotoData,
-        fit: BoxFit.contain, // Menyesuaikan ukuran asli tanpa terpotong
+        fit: BoxFit.contain,
         errorBuilder: (context, error, stackTrace) => _buildPlaceholderFoto(),
       );
     }
 
-    // Jika foto disimpan dalam bentuk String Base64
     try {
       String cleanBase64 = fotoData;
       if (fotoData.contains(',')) {
@@ -233,7 +224,7 @@ class _ReviewKeluhanPageState extends State<ReviewKeluhanPage> {
       }
       return Image.memory(
         base64Decode(cleanBase64.trim()),
-        fit: BoxFit.contain, // Menyesuaikan ukuran asli tanpa terpotong
+        fit: BoxFit.contain,
         errorBuilder: (context, error, stackTrace) => _buildPlaceholderFoto(),
       );
     } catch (e) {

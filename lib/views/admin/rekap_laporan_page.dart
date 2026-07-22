@@ -18,13 +18,10 @@ class _RekapLaporanPageState extends State<RekapLaporanPage> {
     super.dispose();
   }
 
-  // Fungsi navigasi kembali aman agar tidak layar putih
   void _handleBackNavigation() {
     if (Navigator.canPop(context)) {
       Navigator.pop(context);
     } else {
-      // Jika stack halaman kosong, langsung buka Dashboard Admin
-      // Pastikan nama route '/dashboard' atau '/dashboard_admin' sesuai dengan main.dart kamu
       Navigator.pushReplacementNamed(context, '/dashboard');
     }
   }
@@ -108,7 +105,6 @@ class _RekapLaporanPageState extends State<RekapLaporanPage> {
                     ),
                     const SizedBox(height: 24),
 
-                    // Sub-label Histori
                     const Text(
                       'Log Histori Perbaikan Kampus:',
                       style: TextStyle(
@@ -121,7 +117,6 @@ class _RekapLaporanPageState extends State<RekapLaporanPage> {
                 ),
               ),
 
-              // AREA LIST REKAPAN REALTIME DARI FIREBASE
               Expanded(
                 child: StreamBuilder<DatabaseEvent>(
                   stream: FirebaseDatabase.instance.ref().child('laporan').onValue,
@@ -144,7 +139,6 @@ class _RekapLaporanPageState extends State<RekapLaporanPage> {
                       );
                     }
 
-                    // Ambil data dari Firebase dan filter hanya status "Selesai"
                     Map<dynamic, dynamic> dataMap = Map<dynamic, dynamic>.from(snapshot.data!.snapshot.value as Map);
                     List<Map<dynamic, dynamic>> listSelesai = [];
 
@@ -155,7 +149,6 @@ class _RekapLaporanPageState extends State<RekapLaporanPage> {
 
                         String status = (item['status'] ?? '').toString().trim().toLowerCase();
                         if (status == 'selesai') {
-                          // Filter berdasarkan input kata kunci di Search Bar
                           String namaFasilitas = (item['namaFasilitas'] ?? item['judul'] ?? '').toString().toLowerCase();
                           String lokasi = (item['lokasiRuangan'] ?? item['ruangan'] ?? item['lokasi'] ?? '').toString().toLowerCase();
                           String pelapor = (item['namaPelapor'] ?? item['pelapor'] ?? '').toString().toLowerCase();
@@ -213,7 +206,6 @@ class _RekapLaporanPageState extends State<RekapLaporanPage> {
     );
   }
 
-  // Helper Widget Kustom untuk Kartu Histori
   Widget _buildRekapCard({
     required String judul,
     required String ruangan,
@@ -236,7 +228,6 @@ class _RekapLaporanPageState extends State<RekapLaporanPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Baris Judul & Badge Selesai Hijau
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -275,7 +266,6 @@ class _RekapLaporanPageState extends State<RekapLaporanPage> {
           ),
           const SizedBox(height: 8),
 
-          // Detail Ruangan & Pelapor
           Row(
             children: [
               const Icon(Icons.location_on, size: 16, color: Colors.black87),
@@ -307,11 +297,9 @@ class _RekapLaporanPageState extends State<RekapLaporanPage> {
           ),
           const SizedBox(height: 12),
 
-          // Garis Pembatas Tipis
           const Divider(color: Color(0xFFE2E8F0), thickness: 1),
           const SizedBox(height: 8),
 
-          // Baris Info Teknisi & Badge Solusi Tuntas
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [

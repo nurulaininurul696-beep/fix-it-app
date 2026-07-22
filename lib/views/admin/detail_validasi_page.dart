@@ -1,6 +1,5 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
-// Import halaman Alokasi Teknisi
 import 'package:fix_it/views/admin/alokasi_teknisi_page.dart';
 
 class DetailValidasiPage extends StatefulWidget {
@@ -15,7 +14,6 @@ class DetailValidasiPage extends StatefulWidget {
 class _DetailValidasiPageState extends State<DetailValidasiPage> {
   String _selectedPriority = 'HIGH';
 
-  /// Helper untuk menampilkan foto sesuai proporsi asli
   Widget _buildImageWidget(String imageString) {
     if (imageString.isEmpty) {
       return _buildPlaceholder();
@@ -26,7 +24,7 @@ class _DetailValidasiPageState extends State<DetailValidasiPage> {
         return Image.network(
           imageString,
           width: double.infinity,
-          fit: BoxFit.fitWidth, // Menyesuaikan tinggi berdasarkan lebar secara proporsional
+          fit: BoxFit.fitWidth,
           errorBuilder: (context, error, stackTrace) => _buildPlaceholder(),
         );
       } else {
@@ -38,7 +36,7 @@ class _DetailValidasiPageState extends State<DetailValidasiPage> {
         return Image.memory(
           base64Decode(cleanBase64),
           width: double.infinity,
-          fit: BoxFit.fitWidth, // Menyesuaikan tinggi berdasarkan lebar secara proporsional
+          fit: BoxFit.fitWidth,
           errorBuilder: (context, error, stackTrace) => _buildPlaceholder(),
         );
       }
@@ -119,14 +117,13 @@ class _DetailValidasiPageState extends State<DetailValidasiPage> {
                     ),
                     const SizedBox(height: 32),
 
-                    // 1. WADAH LAMPIRAN FOTO (Tinggi bersifat dinamis menyesuaikan foto)
                     Container(
                       width: double.infinity,
                       decoration: BoxDecoration(
                         color: const Color(0xFFFAFAFA),
                         borderRadius: BorderRadius.circular(16),
                         border: Border.all(
-                          color: const Color(0xFFCBD5E1).withOpacity(0.6),
+                          color: Color(0xFFCBD5E1).withValues(alpha: 0.6),
                           width: 1.5,
                         ),
                       ),
@@ -137,7 +134,6 @@ class _DetailValidasiPageState extends State<DetailValidasiPage> {
                     ),
                     const SizedBox(height: 28),
 
-                    // 2. KOTAK INFORMASI DETAIL FASILITAS
                     Container(
                       width: double.infinity,
                       padding: const EdgeInsets.all(16.0),
@@ -162,7 +158,6 @@ class _DetailValidasiPageState extends State<DetailValidasiPage> {
                     ),
                     const SizedBox(height: 32),
 
-                    // 3. SELEKSI TINGKAT PRIORITAS
                     const Text(
                       'Set Tingkat Prioritas',
                       style: TextStyle(
@@ -205,11 +200,9 @@ class _DetailValidasiPageState extends State<DetailValidasiPage> {
                     elevation: 0,
                   ),
                   onPressed: () {
-                    // Gabungkan data laporan awal dengan tingkat prioritas yang baru saja dipilih
                     Map<dynamic, dynamic> updatedLaporan = Map.from(widget.laporan);
                     updatedLaporan['prioritas'] = _selectedPriority;
 
-                    // Navigasi ke AlokasiTeknisiPage sambil membawa data laporan
                     Navigator.push(
                       context,
                       MaterialPageRoute(

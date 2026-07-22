@@ -10,7 +10,6 @@ class ProfileTeknisiPage extends StatefulWidget {
 }
 
 class _ProfileTeknisiPageState extends State<ProfileTeknisiPage> {
-  // Map penampung data awal sebelum dimuat dari Firebase
   Map<String, String> _teknisiData = {
     'nama': 'Loading...',
     'spesialisasi': 'Loading...',
@@ -23,7 +22,6 @@ class _ProfileTeknisiPageState extends State<ProfileTeknisiPage> {
     _fetchTeknisiProfile();
   }
 
-  // Fungsi mengambil data teknisi dari node users/$uid
   void _fetchTeknisiProfile() async {
     try {
       User? user = FirebaseAuth.instance.currentUser;
@@ -57,7 +55,6 @@ class _ProfileTeknisiPageState extends State<ProfileTeknisiPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // 1. TOMBOL BACK BERFUNGSI
               GestureDetector(
                 onTap: () => Navigator.pop(context),
                 child: const Icon(
@@ -68,7 +65,6 @@ class _ProfileTeknisiPageState extends State<ProfileTeknisiPage> {
               ),
               const SizedBox(height: 30),
 
-              // 2. FOTO PROFIL BESAR & BADGE TEKNISI (Dinamis)
               Center(
                 child: Column(
                   children: [
@@ -109,7 +105,6 @@ class _ProfileTeknisiPageState extends State<ProfileTeknisiPage> {
               ),
               const SizedBox(height: 48),
 
-              // 3. DETAIL DATA DIRI TEKNISI (Dinamis dari database)
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16.0),
                 child: Table(
@@ -127,7 +122,6 @@ class _ProfileTeknisiPageState extends State<ProfileTeknisiPage> {
 
               const Spacer(),
 
-              // 4. TOMBOL LOGOUT (Aman dari peringatan async gaps)
               Center(
                 child: SizedBox(
                   width: 160,

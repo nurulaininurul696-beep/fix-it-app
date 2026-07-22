@@ -12,7 +12,6 @@ class DashboardMhsPage extends StatefulWidget {
 class _DashboardMhsPageState extends State<DashboardMhsPage> {
   String _namaMahasiswa = 'Loading...';
 
-  // Memisahkan list menjadi dua
   List<Map<dynamic, dynamic>> _laporanSaya = [];
   List<Map<dynamic, dynamic>> _laporanOrangLain = [];
 
@@ -49,7 +48,6 @@ class _DashboardMhsPageState extends State<DashboardMhsPage> {
     }
   }
 
-  // Mengambil semua data lalu memfilternya di aplikasi
   void _fetchSemuaLaporan() async {
     setState(() => _isLoadingLaporan = true);
     try {

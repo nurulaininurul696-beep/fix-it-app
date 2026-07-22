@@ -12,7 +12,6 @@ class _SuksesSelesaiPageState extends State<SuksesSelesaiPage> {
   @override
   void initState() {
     super.initState();
-    // Otomatis kembali ke Dashboard Admin setelah 3 detik
     Timer(const Duration(seconds: 3), () {
       if (mounted) {
         Navigator.pushReplacementNamed(context, '/dashboard_admin');
@@ -31,7 +30,6 @@ class _SuksesSelesaiPageState extends State<SuksesSelesaiPage> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                // Ikon Centang Hijau (Konsisten)
                 Icon(
                   Icons.check_circle_outline_rounded,
                   size: 120,
@@ -39,7 +37,6 @@ class _SuksesSelesaiPageState extends State<SuksesSelesaiPage> {
                 ),
                 SizedBox(height: 16),
 
-                // Teks "Success" Hijau
                 Text(
                   'Success',
                   style: TextStyle(
@@ -51,7 +48,6 @@ class _SuksesSelesaiPageState extends State<SuksesSelesaiPage> {
                 ),
                 SizedBox(height: 20),
 
-                // Deskripsi Sub-teks Validasi Selesai
                 Text(
                   'Laporan Telah Sah & Selesai',
                   textAlign: TextAlign.center,

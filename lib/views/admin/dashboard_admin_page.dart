@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_database/firebase_database.dart';
-// Import halaman detail validasi
 import 'package:fix_it/views/admin/detail_validasi_page.dart';
 
 class DashboardAdminPage extends StatefulWidget {
@@ -26,11 +25,10 @@ class _DashboardAdminPageState extends State<DashboardAdminPage> {
     _fetchSemuaLaporan();
   }
 
-  // Fungsi penentu warna titik berdasarkan data prioritas / urgensi
   Color _getUrgencyColor(String? urgensi) {
     String val = (urgensi ?? '').toLowerCase().trim();
 
-    // Memeriksa LOW, non-urgent, rendah, biasa, atau 1/false
+
     if (val == 'low' ||
         val.contains('non') ||
         val.contains('rendah') ||
@@ -38,15 +36,14 @@ class _DashboardAdminPageState extends State<DashboardAdminPage> {
         val.contains('biasa') ||
         val == '1' ||
         val == 'false') {
-      return Colors.amber; // Kuning untuk LOW / Non-Urgent
+      return Colors.amber;
     } else if (val.contains('sedang') || val.contains('medium') || val == '2') {
-      return Colors.orange; // Oranye untuk Medium
+      return Colors.orange;
     }
 
-    return Colors.red; // Merah untuk HIGH / Urgent
+    return Colors.red;
   }
 
-  // Fungsi untuk mengambil data profil admin dari Realtime Database
   void _getAdminData() async {
     try {
       User? user = FirebaseAuth.instance.currentUser;
@@ -73,7 +70,6 @@ class _DashboardAdminPageState extends State<DashboardAdminPage> {
     }
   }
 
-  // Fungsi dinamis mengambil seluruh data laporan untuk dipantau Admin
   void _fetchSemuaLaporan() async {
     try {
       DatabaseReference laporanRef = FirebaseDatabase.instance.ref().child('laporan');
@@ -92,7 +88,7 @@ class _DashboardAdminPageState extends State<DashboardAdminPage> {
           }
         });
 
-        // Urutkan berdasarkan waktu laporan terbaru
+
         tempLaporan.sort((a, b) => (b['timestamp'] ?? 0).compareTo(a['timestamp'] ?? 0));
 
         if (mounted) {
@@ -119,12 +115,10 @@ class _DashboardAdminPageState extends State<DashboardAdminPage> {
     }
   }
 
-  // Fungsi dinamis untuk menghitung jumlah laporan berdasarkan status dari Firebase
   int _hitungJumlah(String status) {
     return _daftarLaporanFirebase.where((laporan) {
       String currentStatus = laporan['status'] ?? 'Menunggu';
 
-      // Sinkronisasi pemetaan status dari DB ke UI label admin
       if (status == 'Masuk') return currentStatus == 'Menunggu';
       if (status == 'Di-plot') return currentStatus == 'Di-plot';
       if (status == 'Proses') return currentStatus == 'Proses';
@@ -136,7 +130,6 @@ class _DashboardAdminPageState extends State<DashboardAdminPage> {
 
   @override
   Widget build(BuildContext context) {
-    // Memfilter data laporan riil dari Firebase berdasarkan tombol status box yang aktif
     List<Map<dynamic, dynamic>> laporanTerfilter = _daftarLaporanFirebase.where((laporan) {
       String currentStatus = laporan['status'] ?? 'Menunggu';
       if (_selectedStatus == 'Masuk') return currentStatus == 'Menunggu';
@@ -160,7 +153,7 @@ class _DashboardAdminPageState extends State<DashboardAdminPage> {
                   children: [
                     const SizedBox(height: 35),
 
-                    // Header dengan tanda > di sebelah kiri profil
+
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -194,14 +187,19 @@ class _DashboardAdminPageState extends State<DashboardAdminPage> {
 
                     const SizedBox(height: 25),
 
-                    // Teks Selamat Datang
+                    const Text(
+                      'Selamat Datang,',
+                      style: TextStyle(
+                        fontSize: 14,
+                        color: Color(0xFF1A3E68),
+                      ),
+                    ),
                     Text(
-                      'Selamat Datang,\n$_adminName',
+                      _adminName,
                       style: const TextStyle(
-                        fontSize: 16,
+                        fontSize: 28,
                         fontWeight: FontWeight.bold,
                         color: Color(0xFF1A3E68),
-                        height: 1.3,
                       ),
                     ),
 
@@ -338,7 +336,6 @@ class _DashboardAdminPageState extends State<DashboardAdminPage> {
     bool isMasuk = status == 'Menunggu';
     bool isSelesai = status == 'Selesai';
 
-    // Mengutamakan key 'prioritas' (HIGH/LOW) dari DetailValidasiPage
     String urgensi = (
         item['prioritas'] ??
             item['urgensi'] ??
@@ -374,7 +371,6 @@ class _DashboardAdminPageState extends State<DashboardAdminPage> {
                     ),
                     if (!isSelesai) ...[
                       const SizedBox(width: 6),
-                      // TITIK INDIKATOR URGENSI DINAMIS
                       Container(
                         width: 8,
                         height: 8,

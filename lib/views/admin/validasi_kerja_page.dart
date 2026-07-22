@@ -23,9 +23,7 @@ class _ValidasiKerjaPageState extends State<ValidasiKerjaPage> {
     _loadDataLaporan();
   }
 
-  // Ambil data laporan lengkap dari Firebase / ModalRoute Arguments
   Future<void> _loadDataLaporan() async {
-    // 1. Jika dikirim langsung via constructor widget
     if (widget.laporan != null) {
       setState(() {
         _dataLaporan = widget.laporan;
@@ -34,7 +32,6 @@ class _ValidasiKerjaPageState extends State<ValidasiKerjaPage> {
       return;
     }
 
-    // 2. Ambil dari idLaporan atau ModalRoute arguments jika dikirim via pushNamed
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       String? targetId = widget.idLaporan;
 
@@ -81,7 +78,6 @@ class _ValidasiKerjaPageState extends State<ValidasiKerjaPage> {
     }
   }
 
-  // Helper untuk merender gambar (Mendukung Network URL, Base64 String, dan Local File)
   Widget _buildGambar(String? srcData, String placeholderTitle, String fallbackSubtitle) {
     if (srcData == null || srcData.toString().trim().isEmpty) {
       return Column(
@@ -99,7 +95,6 @@ class _ValidasiKerjaPageState extends State<ValidasiKerjaPage> {
     String pathOrData = srcData.toString().trim();
 
     try {
-      // 1. Jika berbentuk URL HTTP/HTTPS
       if (pathOrData.startsWith('http://') || pathOrData.startsWith('https://')) {
         return ClipRRect(
           borderRadius: BorderRadius.circular(12),
@@ -113,7 +108,6 @@ class _ValidasiKerjaPageState extends State<ValidasiKerjaPage> {
         );
       }
 
-      // 2. Jika berbentuk Base64 Image
       if (pathOrData.startsWith('data:image') || pathOrData.length > 200) {
         String cleanBase64 = pathOrData.contains(',') ? pathOrData.split(',').last : pathOrData;
         return ClipRRect(
@@ -128,7 +122,6 @@ class _ValidasiKerjaPageState extends State<ValidasiKerjaPage> {
         );
       }
 
-      // 3. Jika berbentuk path File Lokal
       File localFile = File(pathOrData);
       if (localFile.existsSync()) {
         return ClipRRect(
@@ -161,7 +154,6 @@ class _ValidasiKerjaPageState extends State<ValidasiKerjaPage> {
     );
   }
 
-  // Fungsi mengklik tombol Sah & Validasi
   Future<void> _sahDanValidasi() async {
     if (_dataLaporan == null) {
       Navigator.pushNamed(context, '/sukses_selesai');
@@ -172,7 +164,6 @@ class _ValidasiKerjaPageState extends State<ValidasiKerjaPage> {
 
     if (idLaporan.isNotEmpty) {
       try {
-        // Update status di Realtime Database Firebase
         await FirebaseDatabase.instance
             .ref()
             .child('laporan')
@@ -187,7 +178,6 @@ class _ValidasiKerjaPageState extends State<ValidasiKerjaPage> {
     }
 
     if (!mounted) return;
-    // Berpindah ke Halaman Sukses Kedua
     Navigator.pushNamed(context, '/sukses_selesai');
   }
 
@@ -202,7 +192,6 @@ class _ValidasiKerjaPageState extends State<ValidasiKerjaPage> {
       );
     }
 
-    // Ambil field Foto Awal dari berbagai kemungkinan key
     String fotoAwal = (
         _dataLaporan?['fotoUrl'] ??
             _dataLaporan?['foto'] ??
@@ -211,7 +200,6 @@ class _ValidasiKerjaPageState extends State<ValidasiKerjaPage> {
             ''
     ).toString();
 
-    // Ambil field Foto Perbaikan (Foto Akhir) dari teknisi
     String fotoAkhir = (
         _dataLaporan?['fotoPerbaikan'] ??
             _dataLaporan?['fotoHasil'] ??
@@ -221,7 +209,6 @@ class _ValidasiKerjaPageState extends State<ValidasiKerjaPage> {
             ''
     ).toString();
 
-    // Ambil Catatan Lapangan dari teknisi
     String catatanTeknisi = (
         _dataLaporan?['catatanTeknisi'] ??
             _dataLaporan?['catatan'] ??
@@ -230,7 +217,6 @@ class _ValidasiKerjaPageState extends State<ValidasiKerjaPage> {
             'Tidak ada catatan dari teknisi.'
     ).toString();
 
-    // Subtitle Deskripsi Keluhan Awal
     String deskripsiAwal = (
         _dataLaporan?['kondisiKerusakan'] ??
             _dataLaporan?['deskripsi'] ??
@@ -243,14 +229,12 @@ class _ValidasiKerjaPageState extends State<ValidasiKerjaPage> {
       body: SafeArea(
         child: Column(
           children: [
-            // Area Konten Utama Atas
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 20.0),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // Header Row: Tombol Back & Judul Validasi
                     Row(
                       children: [
                         IconButton(
@@ -279,7 +263,6 @@ class _ValidasiKerjaPageState extends State<ValidasiKerjaPage> {
                     ),
                     const SizedBox(height: 32),
 
-                    // Label Sub-Judul Validasi
                     const Text(
                       'Validasi Hasil Kerja:',
                       style: TextStyle(
@@ -290,10 +273,8 @@ class _ValidasiKerjaPageState extends State<ValidasiKerjaPage> {
                     ),
                     const SizedBox(height: 16),
 
-                    // Row Komparasi Dua Kotak Foto (Awal vs Akhir)
                     Row(
                       children: [
-                        // Kotak Bukti Foto Awal Kerusakan
                         Expanded(
                           child: Container(
                             height: 120,
@@ -309,12 +290,11 @@ class _ValidasiKerjaPageState extends State<ValidasiKerjaPage> {
                         ),
                         const SizedBox(width: 16),
 
-                        // Kotak Bukti Foto Akhir Perbaikan Sarpras
                         Expanded(
                           child: Container(
                             height: 120,
                             decoration: BoxDecoration(
-                              color: const Color(0xFFF4FBF7), // Background hijau tipis
+                              color: const Color(0xFFF4FBF7),
                               borderRadius: BorderRadius.circular(12),
                               border: Border.all(
                                 color: const Color(0xFFE2E8F0),
@@ -327,7 +307,6 @@ class _ValidasiKerjaPageState extends State<ValidasiKerjaPage> {
                     ),
                     const SizedBox(height: 24),
 
-                    // Kotak Catatan dari Petugas Lapangan/Teknisi
                     Container(
                       width: double.infinity,
                       padding: const EdgeInsets.all(16.0),
@@ -366,7 +345,6 @@ class _ValidasiKerjaPageState extends State<ValidasiKerjaPage> {
               ),
             ),
 
-            // TOMBOL UTAMA BAWAH: SAH & VALIDASI
             Padding(
               padding: const EdgeInsets.only(left: 24.0, right: 24.0, bottom: 24.0),
               child: SizedBox(
@@ -374,7 +352,7 @@ class _ValidasiKerjaPageState extends State<ValidasiKerjaPage> {
                 height: 50,
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF2ECC71), // Hijau cerah penanda Sah
+                    backgroundColor: const Color(0xFF2ECC71),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10),
                     ),

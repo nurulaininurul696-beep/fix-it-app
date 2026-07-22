@@ -22,7 +22,6 @@ class _DashboardTeknisiPageState extends State<DashboardTeknisiPage> {
     _initDashboardData();
   }
 
-  /// Memastikan data nama teknisi diambil terlebih dahulu sebelum membaca laporan
   Future<void> _initDashboardData() async {
     await _fetchNamaTeknisi();
     await _fetchLaporanTeknisi();
@@ -60,7 +59,6 @@ class _DashboardTeknisiPageState extends State<DashboardTeknisiPage> {
       if (user != null) {
         DatabaseReference laporanRef = FirebaseDatabase.instance.ref().child('laporan');
 
-        // Membaca seluruh node laporan
         DataSnapshot snapshot = await laporanRef.get();
 
         if (snapshot.exists) {
@@ -71,11 +69,9 @@ class _DashboardTeknisiPageState extends State<DashboardTeknisiPage> {
             if (value is Map) {
               Map<dynamic, dynamic> item = Map<dynamic, dynamic>.from(value);
 
-              // PASTI KAN KEY FIREBASE TERSIMPAN KE 'idLaporan' DAN 'key'
               item['idLaporan'] = item['idLaporan'] ?? key.toString();
               item['key'] = key.toString();
 
-              // Pengecekan fleksibel: Cocokkan berdasarkan UID atau Nama Teknisi
               String targetUid = (item['teknisiUid'] ?? item['idTeknisi'] ?? '').toString();
               String targetNama = (item['namaTeknisi'] ?? '').toString().toLowerCase();
 
@@ -88,7 +84,6 @@ class _DashboardTeknisiPageState extends State<DashboardTeknisiPage> {
             }
           });
 
-          // Urutkan berdasarkan timestamp terbaru
           tempLaporan.sort((a, b) => (b['timestamp'] ?? 0).compareTo(a['timestamp'] ?? 0));
 
           if (mounted) {
@@ -159,7 +154,6 @@ class _DashboardTeknisiPageState extends State<DashboardTeknisiPage> {
             children: [
               const SizedBox(height: 20),
 
-              // Header Utama "Panel Pos Sarpras" dan Tombol Profil
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -193,14 +187,19 @@ class _DashboardTeknisiPageState extends State<DashboardTeknisiPage> {
 
               const SizedBox(height: 20),
 
-              // Sub-header "Selamat Datang"
+              const Text(
+                'Selamat Datang,',
+                style: TextStyle(
+                  fontSize: 14,
+                  color: Color(0xFF1A3E68),
+                ),
+              ),
               Text(
-                'Selamat Datang,\n$_namaTeknisi',
+                _namaTeknisi,
                 style: const TextStyle(
-                  fontSize: 16,
+                  fontSize: 28,
                   fontWeight: FontWeight.bold,
                   color: Color(0xFF1A3E68),
-                  height: 1.3,
                 ),
               ),
 
@@ -281,7 +280,7 @@ class _DashboardTeknisiPageState extends State<DashboardTeknisiPage> {
     if (_isLoading) {
       return const Center(
         child: Padding(
-          padding: EdgeInsets.symmetric(vertical: 20.0),
+          padding: EdgeInsets.symmetric(vertical: 40.0),
           child: CircularProgressIndicator(color: Color(0xFF1A3E68)),
         ),
       );
@@ -290,18 +289,12 @@ class _DashboardTeknisiPageState extends State<DashboardTeknisiPage> {
     List<Map<dynamic, dynamic>> filteredList = _getFilteredLaporan();
 
     if (filteredList.isEmpty) {
-      return Container(
-        width: double.infinity,
-        padding: const EdgeInsets.all(20),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: Colors.grey.shade300),
-        ),
-        child: Center(
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 40.0),
           child: Text(
             'Tidak ada data untuk status $_selectedStatus',
-            style: TextStyle(color: Colors.grey.shade500, fontSize: 13),
+            style: const TextStyle(color: Colors.grey),
           ),
         ),
       );

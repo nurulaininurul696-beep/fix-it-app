@@ -31,7 +31,6 @@ class _LoginPageState extends State<LoginPage> {
     super.dispose();
   }
 
-  // Memuat riwayat email dari lokal storage
   Future<void> _loadEmailHistory() async {
     final prefs = await SharedPreferences.getInstance();
     setState(() {
@@ -39,7 +38,6 @@ class _LoginPageState extends State<LoginPage> {
     });
   }
 
-  // Menyimpan email baru ke riwayat lokal storage
   Future<void> _saveEmailToHistory(String email) async {
     final prefs = await SharedPreferences.getInstance();
     List<String> history = prefs.getStringList('saved_emails') ?? [];
@@ -59,7 +57,6 @@ class _LoginPageState extends State<LoginPage> {
     }
   }
 
-  // Menghapus email dari riwayat
   Future<void> _removeEmailFromHistory(String email) async {
     final prefs = await SharedPreferences.getInstance();
     List<String> history = prefs.getStringList('saved_emails') ?? [];
@@ -89,26 +86,22 @@ class _LoginPageState extends State<LoginPage> {
     setState(() => _isLoading = true);
 
     try {
-      // 1. Authenticate user via Firebase Auth
       UserCredential userCredential = await FirebaseAuth.instance
           .signInWithEmailAndPassword(email: email, password: password);
 
       User? user = userCredential.user;
 
       if (user != null) {
-        // Simpan email ke riwayat lokal jika login berhasil
         await _saveEmailToHistory(email);
 
         DatabaseReference userRef =
         FirebaseDatabase.instance.ref().child('users').child(user.uid);
 
-        // 2. Tandai akun di Realtime Database bahwa pengguna sudah pernah login
         await userRef.update({
           'hasLoggedIn': true,
           'lastLogin': ServerValue.timestamp,
         });
 
-        // 3. Ambil data role dari database
         DataSnapshot snapshot = await userRef.get();
 
         if (snapshot.exists) {
@@ -118,7 +111,6 @@ class _LoginPageState extends State<LoginPage> {
 
           if (!mounted) return;
 
-          // 4. Routing sesuai role
           if (role == 'mahasiswa') {
             Navigator.pushReplacementNamed(context, '/dashboard_mhs');
           } else if (role == 'admin') {
@@ -181,7 +173,6 @@ class _LoginPageState extends State<LoginPage> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      // Ikon Kunci & Judul
                       Center(
                         child: Column(
                           children: [
@@ -218,7 +209,6 @@ class _LoginPageState extends State<LoginPage> {
 
                       const SizedBox(height: 36),
 
-                      // Input Email dengan Autocomplete
                       const Text(
                         'Email kampus SSO',
                         style: TextStyle(
@@ -254,7 +244,7 @@ class _LoginPageState extends State<LoginPage> {
                             focusNode: focusNode,
                             keyboardType: TextInputType.emailAddress,
                             decoration: InputDecoration(
-                              hintText: 'kia_admin@univsm.ac.id',
+                              hintText: 'kia@univsm.ac.id',
                               hintStyle: TextStyle(
                                   color: Colors.grey.shade400, fontSize: 14),
                               contentPadding: const EdgeInsets.symmetric(
@@ -321,7 +311,6 @@ class _LoginPageState extends State<LoginPage> {
 
                       const SizedBox(height: 20),
 
-                      // Input Password
                       const Text(
                         'Password',
                         style: TextStyle(
@@ -368,7 +357,6 @@ class _LoginPageState extends State<LoginPage> {
 
                       const SizedBox(height: 36),
 
-                      // Tombol Verifikasi Akun
                       SizedBox(
                         width: double.infinity,
                         height: 50,

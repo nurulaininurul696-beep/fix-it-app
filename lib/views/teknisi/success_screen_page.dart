@@ -12,10 +12,8 @@ class _SuccessScreenPageState extends State<SuccessScreenPage> {
   @override
   void initState() {
     super.initState();
-    // Efek Splash Screen: Otomatis kembali ke Dashboard Teknisi setelah 3 detik
     Timer(const Duration(seconds: 3), () {
       if (mounted) {
-        // Membersihkan antrean halaman dan kembali ke Dashboard Teknisi sebagai root utama
         Navigator.popUntil(context, ModalRoute.withName('/dashboard_teknisi'));
       }
     });
@@ -32,15 +30,13 @@ class _SuccessScreenPageState extends State<SuccessScreenPage> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                // 1. Ikon Centang Hijau (Konsisten dengan halaman sukses lainnya)
                 Icon(
                   Icons.check_circle_outline_rounded,
                   size: 120,
-                  color: Color(0xFF2ECC71), // Warna hijau cerah sukses
+                  color: Color(0xFF2ECC71),
                 ),
                 SizedBox(height: 16),
 
-                // 2. Teks "Success" Hijau
                 Text(
                   'Success',
                   style: TextStyle(
@@ -52,7 +48,6 @@ class _SuccessScreenPageState extends State<SuccessScreenPage> {
                 ),
                 SizedBox(height: 20),
 
-                // 3. Deskripsi Sub-teks Khusus Alur Update Teknisi
                 Text(
                   'Laporan sedang dalam perbaikan',
                   textAlign: TextAlign.center,

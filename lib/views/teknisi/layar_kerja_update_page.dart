@@ -17,7 +17,6 @@ class _LayarKerjaUpdatePageState extends State<LayarKerjaUpdatePage> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    // Membaca data yang dikirim dari ReviewKeluhanPage
     final args = ModalRoute.of(context)?.settings.arguments;
     if (args is Map<dynamic, dynamic>) {
       if (_namaBarangController.text.isEmpty) {
@@ -55,7 +54,6 @@ class _LayarKerjaUpdatePageState extends State<LayarKerjaUpdatePage> {
         DatabaseReference laporanRef =
         FirebaseDatabase.instance.ref().child('laporan').child(idLaporan);
 
-        // Update status ke 'Proses' & simpan kondisi terkini
         await laporanRef.update({
           'status': 'Proses',
           'kondisiTerkini': kondisiTerkini,
@@ -65,7 +63,6 @@ class _LayarKerjaUpdatePageState extends State<LayarKerjaUpdatePage> {
 
         if (!mounted) return;
 
-        // Navigasi ke halaman Success
         Navigator.pushReplacementNamed(context, '/success_screen');
       } else {
         throw Exception("ID Laporan tidak ditemukan");
@@ -98,7 +95,6 @@ class _LayarKerjaUpdatePageState extends State<LayarKerjaUpdatePage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Header
               Row(
                 children: [
                   GestureDetector(
@@ -118,7 +114,6 @@ class _LayarKerjaUpdatePageState extends State<LayarKerjaUpdatePage> {
               ),
               const SizedBox(height: 32),
 
-              // Form Input: Nama Barang / Fasilitas (Read Only)
               const Text(
                 'Nama Barang / Fasilitas',
                 style: TextStyle(
@@ -130,7 +125,7 @@ class _LayarKerjaUpdatePageState extends State<LayarKerjaUpdatePage> {
               const SizedBox(height: 8),
               TextField(
                 controller: _namaBarangController,
-                readOnly: true, // Mencegah user mengetik/mengedit
+                readOnly: true,
                 style: const TextStyle(
                   color: Colors.black87,
                   fontWeight: FontWeight.w500,
@@ -138,7 +133,7 @@ class _LayarKerjaUpdatePageState extends State<LayarKerjaUpdatePage> {
                 decoration: InputDecoration(
                   hintText: 'AC Split Sharp',
                   filled: true,
-                  fillColor: const Color(0xFFF8FAFC), // Warna latar abu-abu soft
+                  fillColor: const Color(0xFFF8FAFC),
                   contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
@@ -157,7 +152,6 @@ class _LayarKerjaUpdatePageState extends State<LayarKerjaUpdatePage> {
 
               const SizedBox(height: 24),
 
-              // Form Input: Kondisi Terkini
               const Text(
                 'Kondisi Terkini',
                 style: TextStyle(
@@ -186,7 +180,6 @@ class _LayarKerjaUpdatePageState extends State<LayarKerjaUpdatePage> {
 
               const Spacer(),
 
-              // Tombol Update Laporan
               SizedBox(
                 width: double.infinity,
                 height: 48,

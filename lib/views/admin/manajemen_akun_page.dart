@@ -86,7 +86,6 @@ class _ManajemenAkunPageState extends State<ManajemenAkunPage> {
                     ),
                     const SizedBox(height: 24),
 
-                    // SWITCH TAB BAR (Mahasiswa vs Teknisi)
                     Container(
                       width: double.infinity,
                       height: 46,
@@ -211,7 +210,6 @@ class _ManajemenAkunPageState extends State<ManajemenAkunPage> {
                 ),
               ),
 
-              // AREA DAFTAR KONTEN SINKRON FIREBASE
               Expanded(
                 child: StreamBuilder<DatabaseEvent>(
                   stream: FirebaseDatabase.instance.ref().child('users').onValue,
@@ -241,14 +239,11 @@ class _ManajemenAkunPageState extends State<ManajemenAkunPage> {
                       if (value is Map) {
                         Map<dynamic, dynamic> user = Map<dynamic, dynamic>.from(value);
 
-                        // Pengecekan status login
                         bool hasLoggedIn = (user['hasLoggedIn'] == true) || (user['lastLogin'] != null);
 
-                        // Pengecekan Role
                         String role = (user['role'] ?? '').toString().toLowerCase();
 
                         if (hasLoggedIn && role == _activeTab) {
-                          // Konversi aman .toString() untuk menghindari crash akibat tipe data int
                           String name = (user['name'] ?? user['nama'] ?? 'Tanpa Nama').toString();
                           String email = (user['email'] ?? '-').toString();
                           String nim = (user['nim'] ?? '').toString();
@@ -258,7 +253,6 @@ class _ManajemenAkunPageState extends State<ManajemenAkunPage> {
                               ? 'NIM: ${nim.isNotEmpty ? nim : '-'}'
                               : 'Spesialisasi: ${spesialisasi.isNotEmpty ? spesialisasi : 'Teknisi Umum'}';
 
-                          // Filtering Search
                           String nameLower = name.toLowerCase();
                           String subTextLower = subText.toLowerCase();
                           String emailLower = email.toLowerCase();

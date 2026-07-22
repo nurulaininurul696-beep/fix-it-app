@@ -1,4 +1,4 @@
-import 'dart:convert'; // Untuk mengonversi gambar ke Base64
+import 'dart:convert';
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
@@ -94,7 +94,7 @@ class _BuatLaporanPageState extends State<BuatLaporanPage> {
     try {
       final XFile? image = await _picker.pickImage(
         source: source,
-        maxWidth: 500,   // Kompres gambar agar muat di Realtime Database
+        maxWidth: 500,
         maxHeight: 500,
         imageQuality: 40,
       );
@@ -144,11 +144,9 @@ class _BuatLaporanPageState extends State<BuatLaporanPage> {
       User? user = FirebaseAuth.instance.currentUser;
       String uid = user?.uid ?? "mhs_guest";
 
-      // CONVERT GAMBAR KE BASE64 (TIDAK PERLU FIREBASE STORAGE)
       String base64Image = base64Encode(_selectedImageBytes!);
       String imageString = "data:image/jpeg;base64,$base64Image";
 
-      // SIMPAN LANGSUNG KE REALTIME DATABASE
       DatabaseReference laporanRef = FirebaseDatabase.instance.ref().child('laporan');
       String? newLaporanKey = laporanRef.push().key;
 
@@ -160,7 +158,7 @@ class _BuatLaporanPageState extends State<BuatLaporanPage> {
           'namaFasilitas': fasilitas,
           'kondisiKerusakan': kondisi,
           'lokasiRuangan': lokasi,
-          'fotoUrl': imageString, // Gambar disimpan dalam format string Base64
+          'fotoUrl': imageString,
           'status': 'Menunggu',
           'urgensi': '-',
           'idTeknisi': '-',

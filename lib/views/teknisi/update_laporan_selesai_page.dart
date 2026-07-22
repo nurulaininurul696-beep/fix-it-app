@@ -13,7 +13,7 @@ class UpdateLaporanSelesaiPage extends StatefulWidget {
 
 class _UpdateLaporanSelesaiPageState extends State<UpdateLaporanSelesaiPage> {
   XFile? _pickedXFile;
-  Uint8List? _imageBytes; // Menyimpan data gambar dalam bentuk Byte
+  Uint8List? _imageBytes;
   final _picker = ImagePicker();
   final _catatanController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
@@ -69,7 +69,6 @@ class _UpdateLaporanSelesaiPageState extends State<UpdateLaporanSelesaiPage> {
         imageQuality: 50,
       );
       if (pickedFile != null) {
-        // Membaca file sebagai byte agar kompatibel di Flutter Web & Mobile
         final bytes = await pickedFile.readAsBytes();
         setState(() {
           _pickedXFile = pickedFile;
@@ -107,13 +106,11 @@ class _UpdateLaporanSelesaiPageState extends State<UpdateLaporanSelesaiPage> {
         String? idLaporan = laporan['idLaporan'] ?? laporan['key'] ?? laporan['id'];
 
         if (idLaporan != null && idLaporan.isNotEmpty) {
-          // Convert Byte Gambar ke Base64
           String base64Image = base64Encode(_imageBytes!);
 
           DatabaseReference laporanRef =
           FirebaseDatabase.instance.ref().child('laporan').child(idLaporan);
 
-          // Update Status ke 'Validasi'
           await laporanRef.update({
             'status': 'Validasi',
             'fotoSelesai': base64Image,
@@ -123,7 +120,6 @@ class _UpdateLaporanSelesaiPageState extends State<UpdateLaporanSelesaiPage> {
 
           if (!mounted) return;
 
-          // Navigasi ke Halaman Success
           Navigator.pushReplacementNamed(context, '/success_perbaikan_selesai');
         } else {
           throw Exception("ID Laporan tidak ditemukan");
@@ -170,7 +166,6 @@ class _UpdateLaporanSelesaiPageState extends State<UpdateLaporanSelesaiPage> {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          // 1. Header
                           Row(
                             children: [
                               GestureDetector(
@@ -190,7 +185,6 @@ class _UpdateLaporanSelesaiPageState extends State<UpdateLaporanSelesaiPage> {
                           ),
                           const SizedBox(height: 24),
 
-                          // 2. Kotak Unggah Foto (Menggunakan Image.memory untuk Web)
                           GestureDetector(
                             onTap: () => _showImageSourceActionSheet(context),
                             child: Container(
@@ -211,7 +205,7 @@ class _UpdateLaporanSelesaiPageState extends State<UpdateLaporanSelesaiPage> {
                                   ? ClipRRect(
                                 borderRadius: BorderRadius.circular(12),
                                 child: Image.memory(
-                                  _imageBytes!, // Kompatibel untuk Web & Mobile
+                                  _imageBytes!,
                                   fit: BoxFit.contain,
                                 ),
                               )
@@ -230,7 +224,6 @@ class _UpdateLaporanSelesaiPageState extends State<UpdateLaporanSelesaiPage> {
                           ),
                           const SizedBox(height: 20),
 
-                          // 3. Kotak Informasi Data Pelapor
                           Container(
                             width: double.infinity,
                             padding: const EdgeInsets.all(12),
@@ -262,7 +255,6 @@ class _UpdateLaporanSelesaiPageState extends State<UpdateLaporanSelesaiPage> {
                           ),
                           const SizedBox(height: 24),
 
-                          // 4. Input Catatan Lapangan
                           const Text(
                             'Catatan Lapangan:',
                             style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Colors.black87),
@@ -294,7 +286,6 @@ class _UpdateLaporanSelesaiPageState extends State<UpdateLaporanSelesaiPage> {
                         ],
                       ),
 
-                      // 5. Tombol Perbaikan Selesai
                       Padding(
                         padding: const EdgeInsets.only(top: 24.0),
                         child: SizedBox(

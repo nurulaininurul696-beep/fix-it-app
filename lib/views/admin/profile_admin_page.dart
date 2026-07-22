@@ -10,7 +10,6 @@ class ProfileAdminPage extends StatefulWidget {
 }
 
 class _ProfileAdminPageState extends State<ProfileAdminPage> {
-  // PERBAIKAN 1: Mengubah tipe menjadi dynamic agar bisa membaca integer dari Firebase
   Map<String, dynamic> _adminData = {
     'nama': 'Loading...',
     'nip': 'Loading...',
@@ -25,7 +24,6 @@ class _ProfileAdminPageState extends State<ProfileAdminPage> {
     _fetchAdminProfile();
   }
 
-  // Ambil data profile admin berdasarkan UID yang aktif saat ini
   void _fetchAdminProfile() async {
     try {
       User? user = FirebaseAuth.instance.currentUser;
@@ -36,7 +34,7 @@ class _ProfileAdminPageState extends State<ProfileAdminPage> {
         if (snapshot.exists) {
           Map<dynamic, dynamic> data = snapshot.value as Map<dynamic, dynamic>;
           setState(() {
-            // PERBAIKAN 2: Menambahkan fungsi .toString() agar konversi dari int ke String aman
+
             _adminData = {
               'nama': (data['nama'] ?? data['Nama'] ?? '-').toString(),
               'nip': (data['nip'] ?? data['NIP'] ?? '-').toString(),
